@@ -13,11 +13,11 @@
  *   2. 함수 install 을 한 번 실행해요(권한 허용 → 5분 트리거가 생겨요)
  *   3. 실행 기록(왼쪽 "실행")에서 "stored"가 찍히는지 확인해요
  *
- * 메일 검색 조건(SEARCH): 네이버(naver.com·navercorp.com)가 보낸, 제목·본문에 "예약"이 있는 메일.
- * 예약 메일이 안 잡히면 실제 메일의 보낸 사람 주소를 보고 SEARCH만 고치면 돼요.
+ * 메일 검색 조건(SEARCH): 네이버 예약(naverbooking_noreply@navercorp.com)이 보낸 메일,
+ * 그리고 다른 주소에서 전달(Fwd)받아 본문에 그 주소가 남아 있는 메일.
  */
 
-var SEARCH = '(from:naver.com OR from:navercorp.com) 예약 -label:soj/보냄 newer_than:14d';
+var SEARCH = '(from:naverbooking_noreply@navercorp.com OR "naverbooking_noreply@navercorp.com") -label:soj/보냄 newer_than:14d';
 var SENT_LABEL = 'soj/보냄';
 var MAX_PER_RUN = 30;
 
@@ -37,7 +37,10 @@ function pushNaverMails() {
 
   var label = GmailApp.getUserLabelByName(SENT_LABEL) || GmailApp.createLabel(SENT_LABEL);
   var threads = GmailApp.search(SEARCH, 0, MAX_PER_RUN);
-  if (threads.length === 0) return;
+  if (threads.length === 0) {
+    console.log('보낼 네이버 예약 메일이 없어요.');
+    return;
+  }
 
   var mails = [];
   threads.forEach(function (thread) {
