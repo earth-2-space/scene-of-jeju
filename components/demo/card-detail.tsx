@@ -233,7 +233,7 @@ function JournalForm({ onSave, onCancel }: { onSave: (e: JournalEntry) => void; 
       </p>
       <label className="flex flex-col gap-1.5 text-[13px]">
         매염
-        <select value={mordant} onChange={(e) => setMordant(e.target.value)} className="h-10 rounded-[10px] border border-raw-line bg-paper px-3">
+        <select value={mordant} onChange={(e) => setMordant(e.target.value)} className="h-10 rounded-[10px] border border-raw-line bg-paper px-3 text-[16px] sm:text-[14px]">
           {["명반 후매염", "철 선매염", "철 후매염", "매염 없음"].map((m) => (
             <option key={m}>{m}</option>
           ))}
@@ -241,7 +241,7 @@ function JournalForm({ onSave, onCancel }: { onSave: (e: JournalEntry) => void; 
       </label>
       <label className="flex flex-col gap-1.5 text-[13px]">
         원단
-        <select value={fabric} onChange={(e) => setFabric(e.target.value)} className="h-10 rounded-[10px] border border-raw-line bg-paper px-3">
+        <select value={fabric} onChange={(e) => setFabric(e.target.value)} className="h-10 rounded-[10px] border border-raw-line bg-paper px-3 text-[16px] sm:text-[14px]">
           {["면", "실크", "린넨", "울", "레이온"].map((m) => (
             <option key={m}>{m}</option>
           ))}
@@ -265,7 +265,7 @@ function JournalForm({ onSave, onCancel }: { onSave: (e: JournalEntry) => void; 
       </fieldset>
       <label className="flex flex-col gap-1.5 text-[13px]">
         이야기
-        <input value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="예: 잎맥이 선명하게 찍혔어요" className="h-10 rounded-[10px] border border-raw-line bg-paper px-3" />
+        <input value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="예: 잎맥이 선명하게 찍혔어요" className="h-10 rounded-[10px] border border-raw-line bg-paper px-3 text-[16px] sm:text-[14px]" />
       </label>
       <div className="flex gap-2 sm:col-span-2">
         <button type="submit" className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-raw">

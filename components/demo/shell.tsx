@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Dropdown } from "@/components/ui/dropdown";
 import { DEMO_LANGS, LANG_NAME, LANG_SHORT } from "@/lib/demo/i18n";
@@ -21,6 +21,7 @@ const NAV = [
 
 export function DemoShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { t, lang, setLang, state, dispatch, requireLogin } = useDemo();
   const [menuOpen, setMenuOpen] = useState(false);
   const home = pathname === "/demo";
@@ -59,7 +60,14 @@ export function DemoShell({ children }: { children: ReactNode }) {
         <span>{t.banner}</span>
         <button
           type="button"
-          onClick={() => dispatch({ type: "reset" })}
+          onClick={() => {
+            // 리허설 → 본 시연 사이: 예약·로그인·공개 상태와 언어를 처음으로, 화면도 홈 맨 위로
+            dispatch({ type: "reset" });
+            setLang("ko");
+            setMenuOpen(false);
+            router.push("/demo");
+            window.scrollTo({ top: 0 });
+          }}
           className="shrink-0 underline underline-offset-2 opacity-80 hover:opacity-100"
         >
           {t.reset}

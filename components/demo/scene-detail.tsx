@@ -125,7 +125,7 @@ export function SceneDetail({ id }: { id: string }) {
               if (error) setError("");
             }}
             placeholder="작품에 대한 이야기를 남겨요"
-            className="h-11 flex-1 rounded-full border border-raw-line bg-paper px-4 text-[14px] outline-none focus:border-ink"
+            className="h-11 min-w-0 flex-1 rounded-full border border-raw-line bg-paper px-4 text-[16px] outline-none focus:border-ink sm:text-[14px]"
           />
           <button type="button" onClick={submit} className="rounded-full bg-ink px-5 text-[14px] font-medium text-raw">
             남기기

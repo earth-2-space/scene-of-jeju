@@ -67,7 +67,7 @@ export default function ContactPage() {
           {!state.user && (
             <label className="flex flex-col gap-1.5 text-[13px] font-medium">
               답을 받을 연락처
-              <input placeholder="이메일 또는 전화번호" className="h-11 rounded-[12px] border border-raw-line bg-paper px-4 text-[14px] font-normal" />
+              <input placeholder="이메일 또는 전화번호" className="h-11 rounded-[12px] border border-raw-line bg-paper px-4 text-[16px] font-normal sm:text-[14px]" />
             </label>
           )}
           <label className="flex flex-col gap-1.5 text-[13px] font-medium">
@@ -80,7 +80,7 @@ export default function ContactPage() {
               }}
               rows={6}
               placeholder="예: 12월 20일에 8명 단체로 갈 수 있을까요?"
-              className="rounded-[12px] border border-raw-line bg-paper px-4 py-3 text-[14px] font-normal"
+              className="rounded-[12px] border border-raw-line bg-paper px-4 py-3 text-[16px] font-normal sm:text-[14px]"
             />
             {error && <span className="text-[13px] font-normal text-[#a23a2c]">{error}</span>}
           </label>
