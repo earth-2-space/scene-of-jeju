@@ -21,6 +21,11 @@
   --color-moss: #767a5f; /* 이끼: 식물 리추얼 */
   --color-moss-soft: #eeefe8;
 
+  /* 손님용 웹(/demo): 생지 같은 바탕. 어드민에는 쓰지 않아요 */
+  --color-raw: #f2efe8; /* 생지 바탕 */
+  --color-raw-2: #e8e3d8; /* 보조 면·사진 자리 */
+  --color-raw-line: #d9d2c4; /* 생지 위 구분선 */
+
   /* 모서리: 면(카드·표·패널) 16px, 버튼·입력칸 12px, 작은 선택칩 10px */
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -57,6 +62,14 @@
 
   dialog::backdrop {
     background: rgb(38 37 33 / 0.24);
+  }
+
+  /* 손님용 웹(/demo): Pretendard에 없는 일본어·번체 글자는 기기 글꼴로 이어 그려요 */
+  .demo-root:lang(ja) {
+    font-family: var(--font-pretendard), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  }
+  .demo-root:lang(zh-Hant) {
+    font-family: var(--font-pretendard), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   }
 }
 
