@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Dropdown } from "@/components/ui/dropdown";
 import { DEMO_LANGS, LANG_NAME, LANG_SHORT } from "@/lib/demo/i18n";
@@ -22,8 +22,7 @@ const NAV = [
 
 export function DemoShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { t, lang, setLang, state, dispatch, requireLogin } = useDemo();
+  const { t, lang, setLang, state, requireLogin } = useDemo();
   const [menuOpen, setMenuOpen] = useState(false);
   const home = pathname === "/demo";
   const parent = detailParent(pathname);
@@ -57,24 +56,6 @@ export function DemoShell({ children }: { children: ReactNode }) {
 
   return (
     <div lang={lang} className="demo-root flex min-h-dvh flex-col bg-raw text-ink">
-      <div className="flex items-center justify-center gap-3 bg-ink px-4 py-1.5 text-center text-[12px] text-raw">
-        <span>{t.banner}</span>
-        <button
-          type="button"
-          onClick={() => {
-            // 리허설 → 본 시연 사이: 예약·로그인·공개 상태와 언어를 처음으로, 화면도 홈 맨 위로
-            dispatch({ type: "reset" });
-            setLang("ko");
-            setMenuOpen(false);
-            router.push("/demo");
-            window.scrollTo({ top: 0 });
-          }}
-          className="shrink-0 underline underline-offset-2 opacity-80 hover:opacity-100"
-        >
-          {t.reset}
-        </button>
-      </div>
-
       <header className="sticky top-0 z-20 border-b border-raw-line bg-raw/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-4 sm:px-8">
           {/* 모바일 상세 페이지: 로고 자리에 부모 목록으로 돌아가는 버튼(앱처럼). 데스크톱은 늘 로고 */}
