@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PageTitle, PhotoSlot, Tag } from "@/components/demo/ui";
-import { DEMO_SLOTS, PAST_VISIT, getCard, ritualName, type Mood } from "@/lib/demo/data";
+import { BeforeAfterLegend, MindSummary, MoodChange } from "@/components/demo/wellness";
+import { DEMO_SLOTS, PAST_VISIT, getCard, ritualName } from "@/lib/demo/data";
 import { useDemo, type Publish } from "@/lib/demo/state";
+import { deltaWord, mindIndex } from "@/lib/demo/wellness";
 
 const TABS = ["워크북", "사진", "탄생기록서", "공개"] as const;
 type Tab = (typeof TABS)[number];
@@ -56,6 +58,7 @@ export default function StudioPage() {
               </p>
             </div>
             <Tag tone="moss">확정</Tag>
+            <TodayCheck />
           </div>
         ) : (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -105,42 +108,60 @@ export default function StudioPage() {
   );
 }
 
+/** 다가오는 예약 아래 · 오늘의 마음 체크. 현장에서는 태블릿으로 하고, 시연에서는 여기서 미리 해 봐요 */
+function TodayCheck() {
+  const { state } = useDemo();
+  const { before, after } = state.checkin;
+  return (
+    <Link
+      href="/demo/wellness/check"
+      className="flex w-full items-center justify-between gap-4 rounded-[14px] border border-raw-line px-4 py-3 hover:border-ink-3"
+    >
+      <span className="text-[14px]">
+        {before && after ? (
+          <>
+            <span className="block font-medium">
+              오늘의 마음 지수 {mindIndex(before)} → {mindIndex(after)}
+            </span>
+            <span className="block text-[12px] text-ink-3">{deltaWord(mindIndex(after) - mindIndex(before))} · 결과 다시 보기</span>
+          </>
+        ) : (
+          <>
+            <span className="block font-medium">{before ? "끝난 뒤 마음 체크하기" : "현장 마음 체크 미리 해 보기"}</span>
+            <span className="block text-[12px] text-ink-3">시작 전과 끝난 뒤, 같은 세 문항 · 현장에서는 태블릿으로 해요</span>
+          </>
+        )}
+      </span>
+      <span aria-hidden="true" className="text-ink-3">
+        →
+      </span>
+    </Link>
+  );
+}
+
 function Workbook() {
-  const scales: { key: keyof Mood; label: string; low: string; high: string; lowerIsBetter?: boolean }[] = [
-    { key: "mood", label: "지금 기분은 어떤가요?", low: "무거워요", high: "가벼워요" },
-    { key: "ease", label: "몸과 마음은 얼마나 편안한가요?", low: "긴장돼요", high: "편안해요" },
-    { key: "stress", label: "스트레스는 어느 정도인가요?", low: "전혀 없어요", high: "아주 커요", lowerIsBetter: true },
-  ];
+  const { before, after } = PAST_VISIT;
   return (
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <div className="rounded-[18px] border border-raw-line bg-paper/70 p-5">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="flex flex-col gap-5 rounded-[18px] border border-raw-line bg-paper/70 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-[15px] font-semibold">물들기 전과 뒤의 나</h3>
-          <span className="flex items-center gap-3 text-[12px] text-ink-3">
-            <span className="flex items-center gap-1">
-              <span className="size-2.5 rounded-full bg-raw-line" /> 전
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="size-2.5 rounded-full bg-moss" /> 뒤
-            </span>
-          </span>
+          <BeforeAfterLegend />
         </div>
-        <div className="flex flex-col gap-5">
-          {scales.map((s) => (
-            <div key={s.key}>
-              <p className="text-[13px] font-medium">{s.label}</p>
-              <Bar value={PAST_VISIT.before[s.key]} tone="bg-raw-line" />
-              <Bar value={PAST_VISIT.after[s.key]} tone="bg-moss" />
-              <div className="flex justify-between text-[11px] text-ink-3">
-                <span>0 {s.low}</span>
-                <span>
-                  {s.high} 10
-                </span>
-              </div>
-            </div>
-          ))}
+        <MindSummary before={before} after={after} />
+        <MoodChange before={before} after={after} />
+        <ul className="flex flex-col gap-1 border-t border-raw-line pt-4 text-[12px] text-ink-3">
+          <li>세 문항(기분 · 편안함 · 스트레스)을 시작 전과 끝난 뒤에 똑같이 물어요. 문장과 눈금은 바꾸지 않아요.</li>
+          <li>마음 지수는 세 문항을 100점으로 바꾼 평균이에요. 스트레스는 낮을수록 좋게 뒤집어 더해요.</li>
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/demo/wellness" className="rounded-full border border-ink px-4 py-2 text-[13px] font-medium">
+            다른 손님들의 변화 보기
+          </Link>
+          <Link href="/demo/wellness/check" className="rounded-full border border-raw-line px-4 py-2 text-[13px] text-ink-2 hover:border-ink-3">
+            마음 체크 직접 해 보기
+          </Link>
         </div>
-        <p className="mt-4 text-[12px] text-ink-3">전·후 문항은 문장과 눈금을 바꾸지 않아요. 웰니스 기록으로 쌓여요.</p>
       </div>
       <div className="flex flex-col gap-4">
         <div className="rounded-[18px] border border-raw-line bg-paper/70 p-5">
@@ -161,17 +182,6 @@ function Workbook() {
         </div>
         <p className="text-[12px] text-ink-3">현장 태블릿에서 쓴 장면집이에요. 1주 동안 남은 칸을 더 채울 수 있어요.</p>
       </div>
-    </div>
-  );
-}
-
-function Bar({ value, tone }: { value: number; tone: string }) {
-  return (
-    <div className="mt-1.5 flex items-center gap-2">
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-raw-2">
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${value * 10}%` }} />
-      </div>
-      <span className="w-5 text-right text-[12px] tabular-nums">{value}</span>
     </div>
   );
 }

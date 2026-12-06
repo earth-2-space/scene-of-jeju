@@ -85,7 +85,7 @@ export function PageTitle({ eyebrow, title, desc }: { eyebrow: string; title: st
   return (
     <div className="mb-8">
       <p className="font-serif text-[12px] tracking-[0.18em] text-ink-3 uppercase">{eyebrow}</p>
-      <h1 className="mt-2 font-serif text-[28px] leading-tight font-semibold sm:text-[36px]">{title}</h1>
+      <h1 className="mt-2 font-serif text-[28px] leading-tight font-semibold break-keep sm:text-[36px]">{title}</h1>
       {desc && <p className="mt-2 max-w-[560px] text-[15px] text-ink-2">{desc}</p>}
     </div>
   );

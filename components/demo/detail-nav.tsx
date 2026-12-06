@@ -12,6 +12,7 @@ const SECTIONS = [
   { prefix: "/demo/scenes/", href: "/demo/scenes", label: "장면들", eyebrow: "SCENES" },
   { prefix: "/demo/colors/", href: "/demo/colors", label: "자연도감", eyebrow: "COLORS" },
   { prefix: "/demo/story/", href: "/demo/story", label: "브랜드 이야기", eyebrow: "STORY" },
+  { prefix: "/demo/wellness/", href: "/demo/wellness", label: "웰니스", eyebrow: "WELLNESS" },
 ] as const;
 
 export type DetailSection = (typeof SECTIONS)[number];

@@ -28,6 +28,8 @@ const PHOTO = {
 
 /** 홈 대표 사진: 금성리 스튜디오 */
 export const HERO_PHOTO = PHOTO.studio;
+/** 마음 체크 중간("리추얼을 하고 있어요") 사진 */
+export const DYEING_PHOTO = PHOTO.wallFabric;
 export const LAB_PHOTO = PHOTO.persimmon;
 export const CONTACT_PHOTO = PHOTO.shelf;
 
@@ -511,7 +513,7 @@ export const LAB_NOTES: LabNote[] = [
     summary: "물들기 전과 뒤, 장면집에 남긴 기분 · 편안함 · 스트레스의 변화를 모아요.",
     status: "기록 중",
     swatch: ["#d9d2c4", "#a7ad86", "#767a5f"],
-    link: { href: "/demo/me", label: "내 작업실 워크북에서 보기" },
+    link: { href: "/demo/wellness", label: "WELLNESS에서 보기" },
   },
   {
     id: "fading",

@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { DEMO_JOURNAL, DEMO_USER_NAME, type DemoComment, type JournalEntry } from "./data";
+import { DEMO_JOURNAL, DEMO_USER_NAME, type DemoComment, type JournalEntry, type Mood } from "./data";
 import { DICT, isDemoLang, type DemoLang } from "./i18n";
 
 /*
@@ -70,6 +70,8 @@ type State = {
   comments: Record<string, DemoComment[]>;
   journal: Record<string, JournalEntry[]>;
   inquirySent: boolean;
+  /** 오늘의 마음 체크(시작 전 · 끝난 뒤). 현장 태블릿 장면집 05 · 15번과 같은 문항이에요 */
+  checkin: { before: Mood | null; after: Mood | null };
 };
 
 const INITIAL: State = {
@@ -82,6 +84,7 @@ const INITIAL: State = {
   comments: {},
   journal: DEMO_JOURNAL,
   inquirySent: false,
+  checkin: { before: null, after: null },
 };
 
 type Action =
@@ -95,6 +98,8 @@ type Action =
   | { type: "comment"; id: string; text: string }
   | { type: "journal"; id: string; entry: JournalEntry }
   | { type: "inquiry" }
+  | { type: "check"; phase: "before" | "after"; mood: Mood }
+  | { type: "checkAgain" }
   | { type: "reset" };
 
 function reducer(s: State, a: Action): State {
@@ -122,6 +127,14 @@ function reducer(s: State, a: Action): State {
       return { ...s, journal: { ...s.journal, [a.id]: [a.entry, ...(s.journal[a.id] ?? [])] } };
     case "inquiry":
       return { ...s, inquirySent: true };
+    case "check":
+      // 시작 전을 다시 적으면 끝난 뒤 기록은 비워요(같은 방문의 짝이 맞아야 비교돼요)
+      return {
+        ...s,
+        checkin: a.phase === "before" ? { before: a.mood, after: null } : { ...s.checkin, after: a.mood },
+      };
+    case "checkAgain":
+      return { ...s, checkin: { before: null, after: null } };
     case "reset":
       return INITIAL;
   }

@@ -12,6 +12,7 @@ import { LoginDialog } from "./login-dialog";
 /** 지금 홈페이지의 대문자 영문 탭 이름을 그대로 이어 써요(ABOUT·ARCHIVE·WITH는 1월에 그대로 옮겨요). */
 const NAV = [
   { href: "/demo/ritual", label: "RITUAL" },
+  { href: "/demo/wellness", label: "WELLNESS" },
   { href: "/demo/scenes", label: "SCENES" },
   { href: "/demo/colors", label: "COLORS" },
   { href: "/demo/story", label: "STORY" },
@@ -162,7 +163,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
       <footer className="border-t border-raw-line">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-8 text-[12px] text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>씬오브제주 · 제주특별자치도 제주시 애월읍 금성하안길 2</p>
-          <p>{t.reviewNote || "시연 범위: RITUAL · SCENES · COLORS · STORY · LAB · 내 작업실"}</p>
+          <p>{t.reviewNote || "시연 범위: RITUAL · WELLNESS · SCENES · COLORS · STORY · LAB · 내 작업실"}</p>
         </div>
       </footer>
 
