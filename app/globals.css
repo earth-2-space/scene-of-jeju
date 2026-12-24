@@ -146,3 +146,72 @@
   font-size: 13px;
   color: var(--color-ink-3);
 }
+
+/* 장면집(/workbook): 조건에 따라 나오는 동의 칸 */
+@keyframes workbook-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* 장면집의 한 쪽이 놓이는 자리와 쪽 크기 */
+.workbook-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.workbook-page {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1414 / 2000;
+  width: min(100cqw, 70.7cqh);
+  overflow: hidden;
+  background: var(--color-raw);
+  container-type: inline-size;
+}
+
+/* 넘어가는 책장. 휘는 모양은 components/workbook/page-curl.ts에서 정해요 */
+.workbook-over {
+  overflow: visible;
+  background: none;
+}
+.workbook-lens {
+  position: absolute;
+  inset: 0;
+  perspective: 340cqw;
+  perspective-origin: 50% 50%;
+}
+.workbook-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.workbook-leaf * {
+  animation: none !important;
+}
+.workbook-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  transform-origin: left center;
+  will-change: transform;
+}
+.workbook-reverse,
+.workbook-shade {
+  position: absolute;
+  inset: 0;
+}
+.workbook-reverse {
+  background-image: url("/workbook/eco-emboss-beige/paper.jpg");
+}
+.workbook-cast {
+  position: absolute;
+  /* 왼쪽 100%는 말린 종이 밑이라 고르게 어둡고, 그 오른쪽으로 옅어져요 */
+  inset: 0 auto 0 -100%;
+  width: 132%;
+  background: linear-gradient(to right, rgb(38 37 33 / 0.34) 75.8%, rgb(38 37 33 / 0.1) 87%, transparent);
+}
