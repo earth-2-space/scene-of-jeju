@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { newPlateOrderCountAction } from "@/app/admin/orders/actions";
 import { ADMIN_NAV, ADMIN_NAV_LATER } from "@/lib/admin-nav";
+import { ORDERS_EVENT } from "@/lib/orders-event";
 import { useTalkUnread } from "@/lib/talk/use-unread";
+import { useBadgeCount } from "@/lib/use-badge-count";
 
 export function AdminNav() {
   const pathname = usePathname();
-  const unread = useTalkUnread();
+  const badges: Record<string, { count: number; label: string }> = {
+    "/admin/inbox": { count: useTalkUnread(), label: "안 읽은 문의" },
+    "/admin/orders": { count: useBadgeCount(newPlateOrderCountAction, ORDERS_EVENT, 30_000), label: "새 주문" },
+  };
 
   return (
     <nav
@@ -16,6 +22,7 @@ export function AdminNav() {
     >
       {ADMIN_NAV.map((item) => {
         const on = pathname.startsWith(item.href);
+        const badge = badges[item.href];
         return (
           <Link
             key={item.href}
@@ -26,12 +33,12 @@ export function AdminNav() {
             }`}
           >
             {item.label}
-            {item.href === "/admin/inbox" && unread > 0 && (
+            {badge && badge.count > 0 && (
               <span
-                aria-label={`안 읽은 문의 ${unread}건`}
+                aria-label={`${badge.label} ${badge.count}건`}
                 className="ml-1.5 inline-block min-w-[18px] rounded-full bg-jjok px-1.5 text-center text-[11px] leading-[18px] font-semibold text-paper"
               >
-                {unread > 99 ? "99+" : unread}
+                {badge.count > 99 ? "99+" : badge.count}
               </span>
             )}
           </Link>
